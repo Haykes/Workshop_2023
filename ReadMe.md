@@ -1,48 +1,21 @@
-# Installation du Projet
+# Organisation de tournées
 
-Suivez les étapes ci-dessous pour installer et lancer le projet.
+Cet atelier Symfony explore la planification de tournées par date, la saisie des rendez-vous et les échanges par messagerie.
 
-## Prérequis
+## Ce que j’ai appris
 
-1. **Composer** : Assurez-vous d'avoir [Composer](https://getcomposer.org/) installé.
-2. **Serveur Local** :
-   - **macOS** : Installez [MAMP](https://www.mamp.info/en/downloads/).
-   - **Linux** : Installez [LAMP](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu).
-   - **Windows** : Installez [WAMP](http://www.wampserver.com/en/).
+J’ai appris à répartir le travail entre une requête Doctrine qui sélectionne les tournées d’un jour et un formulaire Symfony qui permet de les modifier.
 
-## Étapes d'installation
+## Parcours dans le code
 
-1. Ouvrez votre terminal et naviguez vers le répertoire d'installation du projet :
-    ```bash
-    git clone https://github.com/Haykes/Workshop_2023.git
-    ```
+[TourController](Symfony/src/Controller/TourController.php) demande les tournées d’une date avec `findByDate`. L’action de modification utilise [TourType](Symfony/src/Form/TourType.php). La messagerie a son propre [contrôleur](Symfony/src/Controller/ChatController.php).
 
-2. Aller dans le dossier du projet
-    ```bash
-    cd Symfony
-    ```
+## Essai local
 
-3. Installez les dépendances avec Composer :
-    ```bash
-    composer install
-    ```
+Depuis `Symfony/`, copier `.env.example` dans `.env`. Renseigner un `APP_SECRET` aléatoire et un `DATABASE_URL` pointant vers une base de développement vide. Utiliser exclusivement des patients et rendez-vous fictifs.
 
-4. Configurez et initialisez la base de données :
-    ```bash
-    php bin/console doctrine:database:create
-    php bin/console make:migration
-    php bin/console doctrine:migrations:migrate
-    ```
-
-5. Lancez le serveur :
-    ```bash
-    symfony server:start --no-tls --port=8000
-    ```
-
-## Accès via mobile
-
-1. Trouvez l'adresse IP de votre PC.
-
-2. Sur votre mobile, ouvrez un navigateur et entrez l'adresse comme suit : `mon-ip:8000`
-
-3. Appuyé sur l'onglet `partager` puis `ajouter à l'écran d'accueil` pour y avoir accès directement depuis vos application.
+```sh
+composer install
+php bin/console doctrine:migrations:migrate
+symfony server:start --port=8000
+```
