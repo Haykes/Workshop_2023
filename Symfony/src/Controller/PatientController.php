@@ -91,9 +91,13 @@ class PatientController extends AbstractController
         ]);
     }
 
-    #[Route('/patient/delete/{id}', name: 'app_patient_delete')]
-    public function delete(int $id): Response
+    #[Route('/patient/delete/{id}', name: 'app_patient_delete', methods: ['POST'])]
+    public function delete(int $id, Request $request): Response
     {
+        if (!$this->isCsrfTokenValid('delete_patient_'.$id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton de formulaire invalide.');
+        }
+
         $patient = $this->entityManager->getRepository(Patients::class)->find($id);
 
         if (!$patient) {

@@ -25,7 +25,10 @@
         <!-- Boutons Modifier et Supprimer -->
         <div class="patient-actions">
             <a href="{{ path('app_patient_edit', { 'id': patient.id }) }}" class="btn-edit">Modifier</a>
-            <a href="{{ path('app_patient_delete', { 'id': patient.id }) }}" class="btn-edit">Supprimer</a>
+            <form method="post" action="{{ path('app_patient_delete', {id: patient.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete_patient_' ~ patient.id) }}">
+                <button class="btn-edit" type="submit">Supprimer</button>
+            </form>
         </div>
 
     </div>

@@ -12,10 +12,12 @@ J’ai appris à répartir le travail entre une requête Doctrine qui sélection
 
 ## Essai local
 
-Depuis `Symfony/`, copier `.env.example` dans `.env`. Renseigner un `APP_SECRET` aléatoire et un `DATABASE_URL` pointant vers une base de développement vide. Utiliser exclusivement des patients et rendez-vous fictifs.
+Avec PHP 8.2 ou plus récent, depuis `Symfony/`, copier `.env.example` dans `.env`. Renseigner un `APP_SECRET` aléatoire et un `DATABASE_URL` pointant vers une base de développement vide. Utiliser exclusivement des patients et rendez-vous fictifs.
 
 ```sh
 composer install
 php bin/console doctrine:migrations:migrate
 symfony server:start --port=8000
 ```
+
+La consultation des tournées et des fiches nécessite une connexion. Utiliser un compte de test local. La suppression d’une fiche passe par le formulaire et son jeton CSRF.
