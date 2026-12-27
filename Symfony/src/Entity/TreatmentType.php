@@ -19,14 +19,10 @@ class TreatmentType
     private ?string $name = null;
 
     #[ORM\OneToMany(mappedBy: 'treatment_type', targetEntity: Treatment::class)]
-    private Collection $patient;
-
-    #[ORM\OneToMany(mappedBy: 'treatment_type', targetEntity: Treatment::class)]
     private Collection $treatments;
 
     public function __construct()
     {
-        $this->patient = new ArrayCollection();
         $this->treatments = new ArrayCollection();
     }
 
@@ -52,29 +48,17 @@ class TreatmentType
      */
     public function getPatient(): Collection
     {
-        return $this->patient;
+        return $this->getTreatments();
     }
 
     public function addPatient(Treatment $patient): static
     {
-        if (!$this->patient->contains($patient)) {
-            $this->patient->add($patient);
-            $patient->setTreatmentType($this);
-        }
-
-        return $this;
+        return $this->addTreatment($patient);
     }
 
     public function removePatient(Treatment $patient): static
     {
-        if ($this->patient->removeElement($patient)) {
-            // set the owning side to null (unless already changed)
-            if ($patient->getTreatmentType() === $this) {
-                $patient->setTreatmentType(null);
-            }
-        }
-
-        return $this;
+        return $this->removeTreatment($patient);
     }
 
     /**
